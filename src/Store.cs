@@ -175,6 +175,25 @@ namespace Vortex
         }
 
         // ---------- السجل ----------
+        private static DateTime _lastHistorySave = DateTime.MinValue;
+        private static bool _historyDirty;
+
+        // بنكتب ملف السجل كل 5 ثواني بالكتير، مش مع كل صفحة
+        public static void SaveHistoryThrottled()
+        {
+            if ((DateTime.Now - _lastHistorySave).TotalSeconds < 5) { _historyDirty = true; return; }
+            SaveHistory();
+            _lastHistorySave = DateTime.Now;
+            _historyDirty = false;
+        }
+
+        public static void FlushHistory()
+        {
+            if (!_historyDirty) return;
+            SaveHistory();
+            _historyDirty = false;
+        }
+
         public static void AddHistory(string url, string title)
         {
             if (url == null) return;
@@ -190,7 +209,7 @@ namespace Vortex
                     if (title != null && title.Length > 0) h.Title = title;
                     History.RemoveAt(i);
                     History.Insert(0, h);
-                    SaveHistory();
+                    SaveHistoryThrottled();
                     return;
                 }
             }

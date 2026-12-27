@@ -1,6 +1,6 @@
 {
- "version": "1.0.5",
+ "version": "1.0.6",
  "url": "https://raw.githubusercontent.com/Abdullah-xK9mz/vortex/main/VORTEX.zip",
- "sha256": "07c8b203c298833b105d1095867d447c6707e9e7104d64b9851aefca276aa32b",
- "note": "VORTEX 1.0.5 - settings in Chrome's structure, and the self-updater now logs every step and falls back to the GitHub API when the raw CDN is stale"
+ "sha256": "7152eae41984428731f8364c0083208cc292be8b25d499c35e42adb7766cf215",
+ "note": "VORTEX 1.0.6 - faster startup: update check waits 45s, history and session are written at most every 5s, tabs sleep after 10 minutes"
 }

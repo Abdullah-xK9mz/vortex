@@ -30,7 +30,7 @@ namespace Vortex
         public const string ManifestUrl =
             "https://raw.githubusercontent.com/Abdullah-xK9mz/vortex/main/update.json";
 
-        public static string CurrentVersion = "1.0.5";
+        public static string CurrentVersion = "1.0.6";
 
         public static void CheckInBackground(Action<string> onUpdated)
         {

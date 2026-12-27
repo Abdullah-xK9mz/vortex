@@ -382,21 +382,30 @@ namespace Vortex
             for (int i = 0; i < args.Length; i++)
                 if (args[i] == "--no-update") return;
 
-            Updater.CheckInBackground(delegate(string msg)
+            // فحص التحديث بعد 45 ثانية، مش في وش أول صفحة
+            Timer later = new Timer();
+            later.Interval = 45000;
+            later.Tick += delegate
+            {
+                later.Stop();
+                later.Dispose();
+                Updater.CheckInBackground(delegate(string msg)
             {
                 try
                 {
-                    BeginInvoke(new Action(delegate
-                    {
-                        SetStatus(msg);
-                        Timer t = new Timer();
-                        t.Interval = 1400;
-                        t.Tick += delegate { t.Stop(); Close(); };
-                        t.Start();
-                    }));
-                }
-                catch { }
-            });
+                        BeginInvoke(new Action(delegate
+                        {
+                            SetStatus(msg);
+                            Timer t = new Timer();
+                            t.Interval = 1400;
+                            t.Tick += delegate { t.Stop(); Close(); };
+                            t.Start();
+                        }));
+                    }
+                    catch { }
+                });
+            };
+            later.Start();
         }
 
         private void RestoreOrOpenFirst()
@@ -1151,14 +1160,14 @@ namespace Vortex
             {
                 SettingsStore.SaveIfDirty();
                 if (!SettingsStore.Current.SleepTabs) return;
-                if (_tabs.Count < 4) return;
+                if (_tabs.Count < 3) return;
                 DateTime now = DateTime.Now;
                 for (int i = 0; i < _tabs.Count; i++)
                 {
                     if (i == _active) continue;
                     BrowserTab t = _tabs[i];
                     if (t.IsSleeping || !t.IsReady) continue;
-                    if ((now - t.LastActive).TotalMinutes >= 20) t.Sleep();
+                    if ((now - t.LastActive).TotalMinutes >= 10) t.Sleep();
                 }
             }
             catch { }
@@ -1167,9 +1176,16 @@ namespace Vortex
         // ============================================================
         //  الجلسة
         // ============================================================
+        private DateTime _lastSessionSave = DateTime.MinValue;
+        private bool _sessionDirty;
+
+        // بنكتب الجلسة كل 5 ثواني بالكتير، مش مع كل صفحة
         public void SaveSession()
         {
             if (_private) return;
+            if ((DateTime.Now - _lastSessionSave).TotalSeconds < 5) { _sessionDirty = true; return; }
+            _lastSessionSave = DateTime.Now;
+            _sessionDirty = false;
             try
             {
                 List<string> urls = new List<string>();
@@ -1347,7 +1363,9 @@ namespace Vortex
         {
             try
             {
+                _lastSessionSave = DateTime.MinValue;   // آخر حفظ لازم ينفّذ، مش يتهدّى
                 SaveSession();
+                Store.FlushHistory();
                 SaveWindowState();
                 SettingsStore.Save();
             }
