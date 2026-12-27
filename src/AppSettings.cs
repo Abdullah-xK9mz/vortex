@@ -21,6 +21,7 @@ namespace Vortex
         [DataMember] public bool ShowBookmarksBar;
         [DataMember] public bool RestoreSession;
         [DataMember] public string SearchEngine;
+        [DataMember] public string Wallpaper;
         [DataMember] public string HomePage;
         [DataMember] public List<string> AllowedSites;
         [DataMember] public long TotalBlocks;
@@ -36,6 +37,7 @@ namespace Vortex
             ShowBookmarksBar = true;
             RestoreSession = true;
             SearchEngine = "google";
+            Wallpaper = "";
             HomePage = "vortex://newtab";
             AllowedSites = new List<string>();
             TotalBlocks = 0;
@@ -76,6 +78,7 @@ namespace Vortex
                 }
                 if (Current.AllowedSites == null) Current.AllowedSites = new List<string>();
                 if (Current.SearchEngine == null) Current.SearchEngine = "google";
+                if (Current.Wallpaper == null) Current.Wallpaper = "";
                 if (Current.HomePage == null || Current.HomePage.Length == 0) Current.HomePage = "vortex://newtab";
             }
             catch

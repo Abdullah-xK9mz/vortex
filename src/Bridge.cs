@@ -74,6 +74,7 @@ namespace Vortex
             sb.Append("\"restore\":" + B(s.RestoreSession) + ",");
             sb.Append("\"engine\":\"" + Esc(s.SearchEngine) + "\",");
             sb.Append("\"home\":\"" + Esc(s.HomePage) + "\",");
+            sb.Append("\"wallpaper\":\"" + Esc(s.Wallpaper) + "\",");
             sb.Append("\"total\":" + s.TotalBlocks + ",");
             sb.Append("\"session\":" + App.Block.SessionBlocks + ",");
             sb.Append("\"popupsBlocked\":" + App.Block.PopupsBlocked + ",");

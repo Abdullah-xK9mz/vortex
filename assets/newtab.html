@@ -98,6 +98,15 @@ function paintTiles() {
 
 function paintState(s) {
   if (!s) return;
+  // خلفية الصفحة
+  if (s.wallpaper && s.wallpaper.length > 0) {
+    document.body.style.backgroundImage =
+      "linear-gradient(rgba(6,8,14,.55), rgba(6,8,14,.72)), url(wallpapers/" + s.wallpaper + ".jpg)";
+    document.body.style.backgroundSize = "cover";
+    document.body.style.backgroundPosition = "center";
+    document.body.style.backgroundAttachment = "fixed";
+    document.body.classList.add("has-wp");
+  }
   if (typeof s.session === "number") document.getElementById("blocked").textContent = s.session;
   if (typeof s.rules === "number") document.getElementById("rules").textContent = s.rules;
   if (typeof s.total === "number") document.getElementById("total").textContent = s.total;
@@ -123,6 +132,12 @@ if (api) {
 } else {
   paintState({ session: 0, rules: 377, total: 0 });
 }
+
+// معاينة خلفية معينة: newtab.html?wp=wp2
+try {
+  var mm = location.search.match(/[?&]wp=(wp\d)/);
+  if (mm) paintState({ wallpaper: mm[1] });
+} catch (e) { }
 
 paintTiles();
 </script>

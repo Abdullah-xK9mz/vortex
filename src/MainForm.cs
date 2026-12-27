@@ -954,6 +954,10 @@ namespace Vortex
                 Theme.Apply(on);
                 ApplyThemeToChrome();
             }
+            else if (key == "wallpaper")
+            {
+                s.Wallpaper = value == null ? "" : value;
+            }
             else if (key == "engine")
             {
                 s.SearchEngine = value;

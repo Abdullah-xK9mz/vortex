@@ -33,6 +33,13 @@ function send(m) { if (api) api.postMessage(m); else console.log("demo:", m); }
 
 var items = [];
 
+function dotColor(url) {
+  var h = 0, s = url.replace(/^https?:\/\//, "");
+  for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) & 0x7fffffff;
+  var p = ["#0a84ff", "#00a6b8", "#7a5adc", "#e06e3c", "#14a078", "#c84678"];
+  return p[h % p.length];
+}
+
 function host(url) { return url.replace(/^https?:\/\//, "").split("/")[0]; }
 
 function dayLabel(ts) {
@@ -62,7 +69,7 @@ function paint() {
     if (d !== lastDay) { html += '<div class="day">' + d + '</div>'; lastDay = d; }
     shown++;
     html += '<div class="item">' +
-              '<div class="dot" style="background:#3a4150">' + timeLabel(h.time) + '</div>' +
+              '<div class="dot" style="background:' + dotColor(h.url) + ';font-size:10px">' + timeLabel(h.time) + '</div>' +
               '<div class="main" data-url="' + h.url + '" style="cursor:pointer">' +
                 '<div class="t">' + h.title + '</div>' +
                 '<div class="u">' + host(h.url) + '</div>' +

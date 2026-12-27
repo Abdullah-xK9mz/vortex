@@ -32,6 +32,13 @@ function send(m) { if (api) api.postMessage(m); else console.log("demo:", m); }
 
 var items = [];
 
+function dotColor(url) {
+  var h = 0, s = url.replace(/^https?:\/\//, "");
+  for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) & 0x7fffffff;
+  var p = ["#0a84ff", "#00a6b8", "#7a5adc", "#e06e3c", "#14a078", "#c84678"];
+  return p[h % p.length];
+}
+
 function letter(url) {
   var s = url.replace(/^https?:\/\//, "");
   return (s.charAt(0) || "?").toUpperCase();
@@ -51,7 +58,7 @@ function paint() {
     if (q && (b.title + " " + b.url).toLowerCase().indexOf(q) < 0) continue;
     shown++;
     html += '<div class="item">' +
-              '<div class="dot">' + letter(b.url) + '</div>' +
+              '<div class="dot" style="background:' + dotColor(b.url) + '">' + letter(b.url) + '</div>' +
               '<div class="main" data-url="' + b.url + '" style="cursor:pointer">' +
                 '<div class="t">' + b.title + '</div>' +
                 '<div class="u">' + host(b.url) + '</div>' +

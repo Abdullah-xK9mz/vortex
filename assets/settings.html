@@ -54,6 +54,9 @@
       <label class="sw"><input type="checkbox" data-key="bookmarksbar"><span></span></label>
     </div>
 
+    <h3 style="margin-top:18px">خلفية صفحة البداية</h3>
+    <div class="wps" id="wps"></div>
+
     <div class="row">
       <div class="txt"><b>عدّاد الحجب</b><small>رقم الإعلانات الممنوعة في شريط الحالة</small></div>
       <label class="sw"><input type="checkbox" data-key="counter"><span></span></label>
@@ -177,7 +180,28 @@ function paint(s) {
   paintNumbers(s);
   document.getElementById("engine").value = s.engine || "google";
   document.getElementById("home").value = s.home || "";
+  paintWallpapers(s);
   painting = false;
+}
+
+var WALLPAPERS = ["wp1", "wp2", "wp3", "wp4", "wp5", "wp6"];
+var currentWp = "";
+
+function paintWallpapers(s) {
+  currentWp = s.wallpaper || "";
+  var box = document.getElementById("wps");
+  var html = '<div class="wp off' + (currentWp === "" ? " on" : "") + '" data-wp="">بدون</div>';
+  for (var i = 0; i < WALLPAPERS.length; i++) {
+    var id = WALLPAPERS[i];
+    html += '<div class="wp' + (currentWp === id ? " on" : "") + '" data-wp="' + id + '" ' +
+            'style="background-image:url(wallpapers/' + id + '.jpg)"></div>';
+  }
+  box.innerHTML = html;
+  var items = box.getElementsByClassName("wp");
+  for (var j = 0; j < items.length; j++)
+    items[j].onclick = function () {
+      send({ cmd: "set", key: "wallpaper", value: this.getAttribute("data-wp") });
+    };
 }
 
 document.getElementById("engine").onchange = function () {
@@ -202,7 +226,7 @@ if (api) {
 } else {
   paint({ adblock: true, cosmetic: true, popups: true, dark: true, sleep: true, counter: true,
           bookmarksbar: true, restore: true, engine: "google", home: "vortex://newtab",
-          session: 0, total: 0, popupsBlocked: 0, rules: 377, version: "1.0", allowed: [] });
+          session: 0, total: 0, popupsBlocked: 0, rules: 377, version: "1.0", allowed: [], wallpaper: "" });
 }
 </script>
 </body>
