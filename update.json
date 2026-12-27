@@ -1,6 +1,6 @@
 {
  "version": "1.0.6",
- "url": "https://raw.githubusercontent.com/Abdullah-xK9mz/vortex/main/VORTEX.zip",
+ "url": "https://github.com/Abdullah-xK9mz/vortex/releases/download/v1.0.6/VORTEX.zip",
  "sha256": "7152eae41984428731f8364c0083208cc292be8b25d499c35e42adb7766cf215",
  "note": "VORTEX 1.0.6 - faster startup: update check waits 45s, history and session are written at most every 5s, tabs sleep after 10 minutes"
 }
