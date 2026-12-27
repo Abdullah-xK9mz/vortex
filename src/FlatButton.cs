@@ -23,7 +23,8 @@ namespace Vortex
         public FlatButton(string glyph)
         {
             SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer |
-                     ControlStyles.UserPaint | ControlStyles.ResizeRedraw, true);
+                     ControlStyles.UserPaint | ControlStyles.ResizeRedraw |
+                     ControlStyles.SupportsTransparentBackColor, true);
             Glyph = glyph;
             Size = new Size(32, 32);
             Cursor = Cursors.Hand;

@@ -112,7 +112,7 @@ namespace Vortex
             _statusLeft.Padding = new Padding(S(14), 0, 0, 0);
             _statusLeft.ForeColor = Theme.TextDim2;
             _statusLeft.Font = Theme.FontSmall;
-            _statusLeft.BackColor = Color.Transparent;
+            _statusLeft.BackColor = Theme.Bg;
 
             _statusRight = new Label();
             _statusRight.AutoSize = false;
@@ -122,7 +122,7 @@ namespace Vortex
             _statusRight.Padding = new Padding(0, 0, S(14), 0);
             _statusRight.ForeColor = Theme.TextDim2;
             _statusRight.Font = Theme.FontSmall;
-            _statusRight.BackColor = Color.Transparent;
+            _statusRight.BackColor = Theme.Bg;
 
             _status.Controls.Add(_statusLeft);
             _status.Controls.Add(_statusRight);
@@ -132,6 +132,10 @@ namespace Vortex
             _findBar.Dock = DockStyle.Bottom;
             _findBar.Height = S(40);
             _findBar.BackColor = Theme.Surface;
+            _statusLeft.BackColor = Theme.Bg;
+            _statusRight.BackColor = Theme.Bg;
+            _findInfo.BackColor = Theme.Surface;
+            _bmFlow.BackColor = Theme.Bg;
             _findBar.Visible = false;
             _findBar.Paint += delegate(object s, PaintEventArgs e)
             {
@@ -154,7 +158,7 @@ namespace Vortex
             _findInfo.TextAlign = ContentAlignment.MiddleLeft;
             _findInfo.ForeColor = Theme.TextDim;
             _findInfo.Font = Theme.FontSmall;
-            _findInfo.BackColor = Color.Transparent;
+            _findInfo.BackColor = Theme.Surface;
             _findBar.Controls.Add(_findInfo);
 
             FlatButton findPrev = new FlatButton("up");
@@ -193,7 +197,7 @@ namespace Vortex
             _bmFlow.FlowDirection = FlowDirection.LeftToRight;
             _bmFlow.WrapContents = false;
             _bmFlow.AutoScroll = false;
-            _bmFlow.BackColor = Color.Transparent;
+            _bmFlow.BackColor = Theme.Bg;
             _bmFlow.Padding = new Padding(S(8), S(4), S(8), S(4));
             _bmBar.Controls.Add(_bmFlow);
 
@@ -1234,6 +1238,9 @@ namespace Vortex
 
         public LinkChip(string title, string url)
         {
+            // لازم الأول نسمح بالخلفية الشفافة قبل ما نستخدمها
+            SetStyle(ControlStyles.OptimizedDoubleBuffer | ControlStyles.UserPaint |
+                     ControlStyles.AllPaintingInWmPaint | ControlStyles.SupportsTransparentBackColor, true);
             _url = url;
             Text = title;
             Font = Theme.FontSmall;
@@ -1243,7 +1250,6 @@ namespace Vortex
             Width = 150;
             Height = 24;
             Cursor = Cursors.Hand;
-            SetStyle(ControlStyles.OptimizedDoubleBuffer | ControlStyles.UserPaint | ControlStyles.AllPaintingInWmPaint, true);
         }
 
         protected override void OnMouseEnter(EventArgs e) { _hover = true; Invalidate(); base.OnMouseEnter(e); }
