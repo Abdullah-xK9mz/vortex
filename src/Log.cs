@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.IO;
 using System.Text;
 using System.Windows.Forms;
@@ -20,6 +20,7 @@ namespace Vortex
             try
             {
                 string p = System.IO.Path.Combine(App.Root, "vortex-log.txt");
+                Rotate(p);
                 File.WriteAllText(p, "", Encoding.UTF8);
                 Path = p;
             }
@@ -32,6 +33,7 @@ namespace Vortex
                         Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "VORTEX");
                     Directory.CreateDirectory(dir);
                     string p = System.IO.Path.Combine(dir, "vortex-log.txt");
+                    Rotate(p);
                     File.WriteAllText(p, "", Encoding.UTF8);
                     Path = p;
                 }
@@ -47,6 +49,19 @@ namespace Vortex
             Write("args: " + string.Join(" ", Environment.GetCommandLineArgs()));
             Write("net48 release: " + NetRelease());
             Write("webview2 runtime: " + WebViewRuntime());
+        }
+
+        private static void Rotate(string path)
+        {
+            try
+            {
+                if (!File.Exists(path)) return;
+                string prev = System.IO.Path.Combine(
+                    System.IO.Path.GetDirectoryName(path), "vortex-log.prev.txt");
+                if (File.Exists(prev)) File.Delete(prev);
+                File.Move(path, prev);
+            }
+            catch { }
         }
 
         public static void Write(string line)
