@@ -18,8 +18,8 @@ echo Building VORTEX...
  /r:System.dll /r:System.Core.dll /r:System.Drawing.dll /r:System.Windows.Forms.dll ^
  /r:System.Runtime.Serialization.dll /r:System.IO.Compression.dll /r:System.IO.Compression.FileSystem.dll ^
  /r:Microsoft.Web.WebView2.Core.dll /r:Microsoft.Web.WebView2.WinForms.dll ^
- src\Theme.cs src\Icons.cs src\AppSettings.cs src\Blocker.cs src\Store.cs src\Bridge.cs src\UrlUtil.cs ^
- src\FlatButton.cs src\TabStrip.cs src\BrowserTab.cs src\MainForm.cs src\Updater.cs src\Program.cs
+ src\Log.cs src\Theme.cs src\Icons.cs src\AppSettings.cs src\Blocker.cs src\Store.cs src\Bridge.cs src\UrlUtil.cs ^
+ src\FlatButton.cs src\TabStrip.cs src\BrowserTab.cs src\MainForm.cs src\Updater.cs src\AssemblyInfo.cs src\Program.cs
 
 if errorlevel 1 (
   echo.

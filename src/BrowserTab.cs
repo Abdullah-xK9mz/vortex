@@ -85,7 +85,18 @@ namespace Vortex
             IsSleeping = false;
             if (View == null)
             {
-                View = new WebView2();
+                try
+                {
+                    View = new WebView2();
+                }
+                catch (Exception ex)
+                {
+                    Log.Error("new WebView2", ex);
+                    ShowPlaceholder("محرك WebView2 مش متاح على الجهاز.\n" +
+                                    "نزّله من موقع مايكروسوفت (WebView2 Runtime) وبعدين افتح VORTEX تاني.\n\n" + ex.Message);
+                    _creating = false;
+                    return;
+                }
                 View.Dock = DockStyle.Fill;
                 View.DefaultBackgroundColor = Theme.Bg;
                 Host.Controls.Add(View);
@@ -135,10 +146,12 @@ namespace Vortex
 
                 string go = PendingUrl;
                 if (go == null || go.Length == 0) go = App.NewTab;
+                Log.Write("tab navigate: " + go);
                 core.Navigate(go);
             }
             catch (Exception ex)
             {
+                Log.Error("InitAsync", ex);
                 ShowPlaceholder("محرك WebView2 مش متاح على الجهاز.\n" +
                                 "ثبّت WebView2 Runtime من مايكروسوفت وبعدين افتح VORTEX تاني.\n\n" + ex.Message);
             }

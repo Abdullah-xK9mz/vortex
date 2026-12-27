@@ -80,6 +80,9 @@ namespace Vortex
                 if (Current.SearchEngine == null) Current.SearchEngine = "google";
                 if (Current.Wallpaper == null) Current.Wallpaper = "";
                 if (Current.HomePage == null || Current.HomePage.Length == 0) Current.HomePage = "vortex://newtab";
+
+                // ترقية من نسخة قديمة: صفحة البداية القديمة اتغيّر اسمها
+                if (Current.HomePage.IndexOf("start.html") >= 0) Current.HomePage = "vortex://newtab";
             }
             catch
             {

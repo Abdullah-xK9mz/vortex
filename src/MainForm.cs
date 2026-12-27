@@ -287,14 +287,43 @@ namespace Vortex
         protected override void OnShown(EventArgs e)
         {
             base.OnShown(e);
-            LayoutNav();
-            LayoutAddr();
-            RebuildBookmarksBar();
-            StartAsync();
+            try
+            {
+                Log.Write("OnShown");
+                LayoutNav();
+                LayoutAddr();
+                RebuildBookmarksBar();
+                StartAsync();
+            }
+            catch (Exception ex)
+            {
+                Log.Error("OnShown", ex);
+                ShowStartupError(ex);
+            }
+        }
+
+        // رسالة خطأ واضحة جوه النافذة بدل ما البرنامج يقفل في السكات
+        public void ShowStartupError(Exception ex)
+        {
+            try
+            {
+                Label msg = new Label();
+                msg.Dock = DockStyle.Fill;
+                msg.TextAlign = ContentAlignment.MiddleCenter;
+                msg.BackColor = Theme.Bg;
+                msg.ForeColor = Theme.Danger;
+                msg.Font = Theme.FontUi;
+                msg.Text = "حصل خطأ:\n\n" + ex.GetType().Name + ": " + ex.Message +
+                           "\n\nالتفاصيل في: " + Log.Path;
+                _content.Controls.Add(msg);
+                msg.BringToFront();
+            }
+            catch { }
         }
 
         private async void StartAsync()
         {
+            Log.Write("StartAsync: creating WebView2 environment");
             try
             {
                 string engineDir = _private
@@ -313,15 +342,25 @@ namespace Vortex
                     "InterestFeedContentSuggestions,UserAgentClientHint";
 
                 App.Env = await CoreWebView2Environment.CreateAsync(null, engineDir, opt);
+                Log.Write("environment ok: " + engineDir);
             }
             catch (Exception ex)
             {
+                Log.Error("CreateAsync", ex);
                 MessageBox.Show(
                     "محرك WebView2 (محرك مايكروسوفت إيدج) مش موجود على الجهاز.\n" +
                     "نزّله من: https://developer.microsoft.com/microsoft-edge/webview2/\n\n" + ex.Message,
                     "VORTEX", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
-            RestoreOrOpenFirst();
+            try
+            {
+                RestoreOrOpenFirst();
+            }
+            catch (Exception ex)
+            {
+                Log.Error("RestoreOrOpenFirst", ex);
+                ShowStartupError(ex);
+            }
             StartUpdateCheck();
         }
 
@@ -446,6 +485,12 @@ namespace Vortex
         public void SelectTab(int index)
         {
             if (index < 0 || index >= _tabs.Count) return;
+            try { SelectTabCore(index); }
+            catch (Exception ex) { Log.Error("SelectTab", ex); ShowStartupError(ex); }
+        }
+
+        private void SelectTabCore(int index)
+        {
             _active = index;
             for (int i = 0; i < _tabs.Count; i++) _tabs[i].Host.Visible = (i == index);
 
