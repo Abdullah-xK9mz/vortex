@@ -1,6 +1,6 @@
 {
- "version": "1.0.2",
+ "version": "1.0.3",
  "url": "https://raw.githubusercontent.com/Abdullah-xK9mz/vortex/main/VORTEX.zip",
- "sha256": "63a9f5d624c467a9598709375ae6f936d4dfc5ace93c2292a3c4f8afbe46cf75",
- "note": "VORTEX 1.0.2 - nature wallpaper on by default, opens maximized and remembers window state, settings page simplified"
+ "sha256": "f3df491bd6d14322805a44211f0ffd8f39117c13e1dbbac9cd1753ab52d44124",
+ "note": "VORTEX 1.0.3 - Google search fixed, home fixed to the start page, settings simplified, address bar shows the full address"
 }

@@ -225,7 +225,7 @@ namespace Vortex
                 if (Active.IsLoading) Active.Stop(); else Active.Reload();
             };
             _home = new FlatButton("home");
-            _home.Click += delegate { Go(SettingsStore.Current.HomePage); };
+            _home.Click += delegate { Go(App.NewTab); };
             _star = new FlatButton("star");
             _star.Click += delegate { ToggleBookmark(); };
             _downloads = new FlatButton("downloads");
@@ -414,7 +414,7 @@ namespace Vortex
             }
             else
             {
-                OpenTab(_private ? App.NewTab : (NormalizeInput(SettingsStore.Current.HomePage) ?? App.NewTab), true);
+                OpenTab(App.NewTab, true);
             }
         }
 
@@ -634,9 +634,12 @@ namespace Vortex
             _addr.SelectAll();
         }
 
+        // البحث دايمًا بجوجل، ومفيش اختيار في الإعدادات
+        public const string GoogleSearch = "https://www.google.com/search?q=";
+
         public static string NormalizeInput(string input)
         {
-            return UrlUtil.Normalize(input, SettingsStore.Current.SearchUrl);
+            return UrlUtil.Normalize(input, GoogleSearch);
         }
 
         public void Go(string input)

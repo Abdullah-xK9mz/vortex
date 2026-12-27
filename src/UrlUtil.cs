@@ -43,13 +43,13 @@ namespace Vortex
         }
 
         // الاسم اللي بيتعرض في شريط العنوان
+        // بنعرض العنوان كامل زي باقي المتصفحات، مش مختصر
         public static string Pretty(string url)
         {
             if (url == null) return "";
             string s = url;
-            if (s == App.NewTab) return "";
-            if (s.StartsWith("https://")) s = s.Substring(8);
-            else if (s.StartsWith("http://")) s = s.Substring(7);
+            if (s == App.NewTab || s == App.SettingsPage || s == App.BookmarksPage ||
+                s == App.HistoryPage || s == App.DownloadsPage || s == App.LicensesPage) return "";
             return s;
         }
 

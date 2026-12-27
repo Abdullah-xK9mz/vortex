@@ -19,27 +19,6 @@
     </div>
   </div>
 
-  <!-- البحث والصفحة الرئيسية -->
-  <section class="card">
-    <h3>البحث والبداية</h3>
-
-    <div class="row">
-      <div class="txt"><b>محرك البحث</b><small>الموقع اللي بيدوّر لك لما تكتب كلام عادي في شريط العنوان بدل عنوان موقع</small></div>
-      <select id="engine">
-        <option value="google">جوجل</option>
-        <option value="bing">بينج</option>
-        <option value="duckduckgo">DuckDuckGo</option>
-        <option value="brave">Brave Search</option>
-        <option value="youtube">يوتيوب</option>
-      </select>
-    </div>
-
-    <div class="row">
-      <div class="txt"><b>الصفحة الرئيسية</b><small>الصفحة اللي بتفتح لما تدوس زرار البيت فوق. سيبها vortex://newtab لو عايز صفحة البداية بتاعتنا</small></div>
-      <input class="textinput" id="home" type="text" dir="ltr" placeholder="vortex://newtab أو https://…">
-    </div>
-  </section>
-
   <!-- الشكل -->
   <section class="card">
     <h3>الشكل</h3>
@@ -177,8 +156,6 @@ function paint(s) {
   paintSwitches(s);
   paintChips(s);
   paintNumbers(s);
-  document.getElementById("engine").value = s.engine || "google";
-  document.getElementById("home").value = s.home || "";
   paintWallpapers(s);
   painting = false;
 }
@@ -203,12 +180,6 @@ function paintWallpapers(s) {
     };
 }
 
-document.getElementById("engine").onchange = function () {
-  send({ cmd: "set", key: "engine", value: this.value });
-};
-document.getElementById("home").onchange = function () {
-  send({ cmd: "set", key: "home", value: this.value.trim() });
-};
 document.getElementById("reset").onclick = function () { send({ cmd: "reset" }); };
 document.getElementById("clear").onclick = function () {
   if (confirm("هيتمسح تاريخ التصفح والكوكيز والكاش. تكمل؟")) send({ cmd: "clear" });
