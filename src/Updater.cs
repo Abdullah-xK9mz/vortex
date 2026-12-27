@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.IO;
 using System.IO.Compression;
 using System.Net;
@@ -30,7 +30,7 @@ namespace Vortex
         public const string ManifestUrl =
             "https://raw.githubusercontent.com/Abdullah-xK9mz/vortex/main/update.json";
 
-        public static string CurrentVersion = "1.0.1";
+        public static string CurrentVersion = "1.0.5";
 
         public static void CheckInBackground(Action<string> onUpdated)
         {
@@ -43,39 +43,93 @@ namespace Vortex
             catch { }
         }
 
+        // مسار API على جيت هاب: مش بيتأثر بكاش الـ CDN، بنستخدمه لو النسخة الخام متأخرة
+        public const string ApiUrl =
+            "https://api.github.com/repos/Abdullah-xK9mz/vortex/contents/update.json";
+
         private static void Check(Action<string> onUpdated)
         {
+            Log.Step("update: check");
             try
             {
-                if (IsAdmin()) return;
+                if (IsAdmin())
+                {
+                    Log.Write("update: skipped, running as administrator");
+                    return;
+                }
 
                 WebClient wc = new WebClient();
                 wc.Headers.Add("User-Agent", App.UserAgent);
+
                 string json = wc.DownloadString(ManifestUrl);
+                Log.Write("update: manifest from raw, " + json.Length + " chars");
                 UpdateManifest m = Parse(json);
-                if (m == null || m.version == null || m.url == null) return;
-                if (CompareVersion(m.version, CurrentVersion) <= 0) return;
+                if (m == null || m.version == null || m.url == null)
+                {
+                    Log.Write("update: manifest unreadable or incomplete");
+                    return;
+                }
+                Log.Write("update: remote " + m.version + " / local " + CurrentVersion);
+
+                if (CompareVersion(m.version, CurrentVersion) <= 0)
+                {
+                    Log.Write("update: raw says up to date");
+                    UpdateManifest fresh = FromApi(wc);
+                    if (fresh == null || fresh.version == null || fresh.url == null ||
+                        CompareVersion(fresh.version, CurrentVersion) <= 0)
+                    {
+                        Log.Write("update: api agrees, nothing to do");
+                        return;
+                    }
+                    m = fresh;
+                    Log.Write("update: api reports newer version " + m.version);
+                }
 
                 string targetDir = App.Root.TrimEnd('\\');
                 string targetExe = Path.Combine(targetDir, "Vortex.exe");
-                if (!File.Exists(targetExe)) return;
+                if (!File.Exists(targetExe))
+                {
+                    Log.Write("update: no Vortex.exe next to the app, stop");
+                    return;
+                }
 
                 string tmp = Path.Combine(Path.GetTempPath(), "vortex-update-" + Guid.NewGuid().ToString("N"));
                 Directory.CreateDirectory(tmp);
                 string zip = Path.Combine(tmp, "update.zip");
-                wc.DownloadFile(m.url, zip);
 
-                // التحقق قبل أي استبدال
+                Log.Write("update: downloading " + m.url);
+                wc.DownloadFile(m.url, zip);
+                long size = new FileInfo(zip).Length;
+                Log.Write("update: downloaded " + size + " bytes");
+
                 string hash = Sha256Of(zip);
-                if (hash == null || m.sha256 == null) return;
-                if (!string.Equals(hash, m.sha256.Trim(), StringComparison.OrdinalIgnoreCase)) return;
+                if (hash == null || m.sha256 == null)
+                {
+                    Log.Write("update: no hash to compare, stop");
+                    return;
+                }
+                if (!string.Equals(hash, m.sha256.Trim(), StringComparison.OrdinalIgnoreCase))
+                {
+                    Log.Write("update: hash mismatch, expected " + m.sha256.Trim() + " got " + hash +
+                              " (will retry next launch)");
+                    return;
+                }
+                Log.Write("update: hash ok");
 
                 string stage = Path.Combine(tmp, "stage");
                 ZipFile.ExtractToDirectory(zip, stage);
                 string stagedExe = FindFile(stage, "Vortex.exe");
-                if (stagedExe == null) return;
+                if (stagedExe == null)
+                {
+                    Log.Write("update: staged zip has no Vortex.exe, stop");
+                    return;
+                }
                 string stagedRoot = Path.GetDirectoryName(stagedExe);
-                if (!File.Exists(Path.Combine(stagedRoot, "assets", "newtab.html"))) return;
+                if (!File.Exists(Path.Combine(stagedRoot, "assets", "newtab.html")))
+                {
+                    Log.Write("update: staged zip has no assets, stop");
+                    return;
+                }
 
                 string cmd = Path.Combine(tmp, "apply.cmd");
                 StringBuilder sb = new StringBuilder();
@@ -97,13 +151,51 @@ namespace Vortex
                 psi.WindowStyle = System.Diagnostics.ProcessWindowStyle.Hidden;
                 System.Diagnostics.Process.Start(psi);
 
+                Log.Write("update: swap scheduled, restarting into " + m.version);
                 if (onUpdated != null)
                     onUpdated("اتحدّث VORTEX للنسخة " + m.version + " — بيعيد التشغيل");
             }
-            catch
+            catch (Exception ex)
             {
-                // أي مشكلة في التحديث: البرنامج بيكمل عادي
+                // أي مشكلة في التحديث: البرنامج بيكمل عادي، بس بنسجّل السبب
+                Log.Error("update: failed", ex);
             }
+        }
+
+        // بيقرأ نفس المانيفست من API جيت هاب (base64) عشان كاش الـ CDN مايأخرش التحديث
+        private static UpdateManifest FromApi(WebClient wc)
+        {
+            try
+            {
+                wc.Headers["Accept"] = "application/vnd.github+json";
+                string json = wc.DownloadString(ApiUrl);
+                string b64 = Field(json, "content");
+                if (b64 == null) { Log.Write("update: api returned no content"); return null; }
+                b64 = b64.Replace("\\n", "").Replace("\n", "").Replace("\r", "");
+                byte[] raw = Convert.FromBase64String(b64);
+                return Parse(Encoding.UTF8.GetString(raw));
+            }
+            catch (Exception ex) { Log.Error("update: api", ex); return null; }
+            finally { try { wc.Headers["Accept"] = "*/*"; } catch { } }
+        }
+
+        // استخراج قيمة نصية بسيطة من JSON من غير مكتبة زيادة
+        private static string Field(string json, string name)
+        {
+            try
+            {
+                string key = "\"" + name + "\"";
+                int i = json.IndexOf(key, StringComparison.Ordinal);
+                if (i < 0) return null;
+                i = json.IndexOf(':', i + key.Length);
+                if (i < 0) return null;
+                i = json.IndexOf('"', i + 1);
+                if (i < 0) return null;
+                int end = json.IndexOf('"', i + 1);
+                if (end < 0) return null;
+                return json.Substring(i + 1, end - i - 1);
+            }
+            catch { return null; }
         }
 
         private static UpdateManifest Parse(string json)

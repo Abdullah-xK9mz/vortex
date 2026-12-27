@@ -1,6 +1,6 @@
 {
- "version": "1.0.4",
+ "version": "1.0.5",
  "url": "https://raw.githubusercontent.com/Abdullah-xK9mz/vortex/main/VORTEX.zip",
- "sha256": "2266dd387cf1a918beb0ed9e5902f7c47004f9f8dfe9deca015a38094c579f01",
- "note": "VORTEX 1.0.4 - settings rebuilt in Chrome's structure with honest rows for what VORTEX does not support"
+ "sha256": "07c8b203c298833b105d1095867d447c6707e9e7104d64b9851aefca276aa32b",
+ "note": "VORTEX 1.0.5 - settings in Chrome's structure, and the self-updater now logs every step and falls back to the GitHub API when the raw CDN is stale"
 }
