@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
@@ -24,7 +24,7 @@
     <h3>البحث والبداية</h3>
 
     <div class="row">
-      <div class="txt"><b>محرك البحث</b><small>اللي بيشتغل لما تكتب كلام في شريط العنوان</small></div>
+      <div class="txt"><b>محرك البحث</b><small>الموقع اللي بيدوّر لك لما تكتب كلام عادي في شريط العنوان بدل عنوان موقع</small></div>
       <select id="engine">
         <option value="google">جوجل</option>
         <option value="bing">بينج</option>
@@ -35,8 +35,8 @@
     </div>
 
     <div class="row">
-      <div class="txt"><b>الصفحة الرئيسية</b><small>اللي بتفتح لما تدوس زرار البيت</small></div>
-      <input class="textinput" id="home" type="text" dir="ltr" placeholder="https://…">
+      <div class="txt"><b>الصفحة الرئيسية</b><small>الصفحة اللي بتفتح لما تدوس زرار البيت فوق. سيبها vortex://newtab لو عايز صفحة البداية بتاعتنا</small></div>
+      <input class="textinput" id="home" type="text" dir="ltr" placeholder="vortex://newtab أو https://…">
     </div>
   </section>
 
@@ -125,7 +125,6 @@
       <button class="btn" id="licenses">التراخيص</button>
       <button class="btn" id="history">السجل</button>
       <button class="btn" id="downloads">التحميلات</button>
-      <button class="btn" id="close">اقفل الإعدادات</button>
     </div>
   </section>
 
@@ -218,7 +217,6 @@ document.getElementById("allowHere").onclick = function () { send({ cmd: "allowC
 document.getElementById("licenses").onclick = function () { send({ cmd: "licenses" }); };
 document.getElementById("history").onclick = function () { send({ cmd: "history" }); };
 document.getElementById("downloads").onclick = function () { send({ cmd: "downloads" }); };
-document.getElementById("close").onclick = function () { send({ cmd: "close" }); };
 
 if (api) {
   api.addEventListener("message", function (ev) { paint(ev.data); });

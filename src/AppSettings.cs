@@ -24,6 +24,13 @@ namespace Vortex
         [DataMember] public string Wallpaper;
         [DataMember] public string HomePage;
         [DataMember] public List<string> AllowedSites;
+        [DataMember] public bool WallpaperAsked;
+        [DataMember] public bool WinSaved;
+        [DataMember] public bool WinMax;
+        [DataMember] public int WinX;
+        [DataMember] public int WinY;
+        [DataMember] public int WinW;
+        [DataMember] public int WinH;
         [DataMember] public long TotalBlocks;
 
         public AppSettings()
@@ -37,7 +44,8 @@ namespace Vortex
             ShowBookmarksBar = true;
             RestoreSession = true;
             SearchEngine = "google";
-            Wallpaper = "";
+            Wallpaper = "wp1";
+            WallpaperAsked = true;
             HomePage = "vortex://newtab";
             AllowedSites = new List<string>();
             TotalBlocks = 0;
@@ -79,6 +87,14 @@ namespace Vortex
                 if (Current.AllowedSites == null) Current.AllowedSites = new List<string>();
                 if (Current.SearchEngine == null) Current.SearchEngine = "google";
                 if (Current.Wallpaper == null) Current.Wallpaper = "";
+                // أول مرة: الخلفية الطبيعية تشتغل لوحدها
+                if (!Current.WallpaperAsked)
+                {
+                    Current.WallpaperAsked = true;
+                    if (Current.Wallpaper.Length == 0) Current.Wallpaper = "wp1";
+                    Dirty = true;
+                    Save();
+                }
                 if (Current.HomePage == null || Current.HomePage.Length == 0) Current.HomePage = "vortex://newtab";
 
                 // ترقية من نسخة قديمة: صفحة البداية القديمة اتغيّر اسمها

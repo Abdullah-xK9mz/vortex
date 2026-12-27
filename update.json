@@ -1,6 +1,6 @@
 {
- "version": "1.0.1",
+ "version": "1.0.2",
  "url": "https://raw.githubusercontent.com/Abdullah-xK9mz/vortex/main/VORTEX.zip",
- "sha256": "a05db6597b91b8b06cdcc2b315e86c5c568bfb8e9f4a017bdcad5e43b5b56220",
- "note": "VORTEX 1.0.1 - startup NullReferenceException fixed (controls used before creation), step-by-step log"
+ "sha256": "63a9f5d624c467a9598709375ae6f936d4dfc5ace93c2292a3c4f8afbe46cf75",
+ "note": "VORTEX 1.0.2 - nature wallpaper on by default, opens maximized and remembers window state, settings page simplified"
 }

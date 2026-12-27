@@ -77,6 +77,10 @@ namespace Vortex
 
             BuildUi();
 
+            Log.Step("window state");
+            try { ApplyStartupWindowState(); }
+            catch (Exception ex) { Log.Error("ApplyStartupWindowState", ex); WindowState = FormWindowState.Maximized; }
+
             _ui = new Timer();
             _ui.Interval = 180;
             _ui.Tick += delegate { _ui.Stop(); RefreshChrome(); };
@@ -929,7 +933,6 @@ namespace Vortex
             m.Items.Add(Mi("التراخيص", delegate { OpenTab(App.LicensesPage, true); }, null));
             m.Items.Add(Mi("عن VORTEX", delegate { ShowAbout(); }, null));
             m.Items.Add(new ToolStripSeparator());
-            m.Items.Add(Mi("خروج", delegate { Close(); }, null));
 
             m.Show(_menu, new Point(0, _menu.Height + S(2)));
         }
@@ -1259,11 +1262,61 @@ namespace Vortex
             catch { }
         }
 
+        // أول مرة تفتح مكبّرة زي أي متصفح، وبعد كده تفتكر آخر حالة
+        private void ApplyStartupWindowState()
+        {
+            AppSettings s = SettingsStore.Current;
+            if (s == null) { WindowState = FormWindowState.Maximized; return; }
+
+            if (s.WinW > 400 && s.WinH > 300)
+            {
+                Rectangle r = new Rectangle(s.WinX, s.WinY, s.WinW, s.WinH);
+                bool onScreen = false;
+                try
+                {
+                    Screen[] screens = Screen.AllScreens;
+                    for (int i = 0; i < screens.Length; i++)
+                        if (screens[i].WorkingArea.IntersectsWith(r)) { onScreen = true; break; }
+                }
+                catch { }
+                if (onScreen)
+                {
+                    StartPosition = FormStartPosition.Manual;
+                    Bounds = r;
+                }
+            }
+
+            if (!s.WinSaved) { WindowState = FormWindowState.Maximized; return; }
+            WindowState = s.WinMax ? FormWindowState.Maximized : FormWindowState.Normal;
+        }
+
+        private void SaveWindowState()
+        {
+            try
+            {
+                AppSettings s = SettingsStore.Current;
+                if (s == null) return;
+                Rectangle b = WindowState == FormWindowState.Normal ? Bounds : RestoreBounds;
+                if (b.Width > 400 && b.Height > 300)
+                {
+                    s.WinX = b.X;
+                    s.WinY = b.Y;
+                    s.WinW = b.Width;
+                    s.WinH = b.Height;
+                }
+                s.WinMax = WindowState == FormWindowState.Maximized;
+                s.WinSaved = true;
+                SettingsStore.Dirty = true;
+            }
+            catch { }
+        }
+
         protected override void OnFormClosing(FormClosingEventArgs e)
         {
             try
             {
                 SaveSession();
+                SaveWindowState();
                 SettingsStore.Save();
             }
             catch { }
