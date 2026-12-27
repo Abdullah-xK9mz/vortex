@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <AssemblyName>vortextests</AssemblyName>
+    <RootNamespace>VortexTests</RootNamespace>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Program.cs" />
+    <Compile Include="..\src\Blocker.cs" />
+    <Compile Include="..\src\UrlUtil.cs" />
+    <Compile Include="stubs.cs" />
+  </ItemGroup>
+</Project>

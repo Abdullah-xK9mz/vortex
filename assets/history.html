@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>السجل — VORTEX</title>
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
+</head>
+<body>
+
+<div class="page">
+  <div class="head">
+    <img src="vortex.png" alt="">
+    <div>
+      <h1>السجل</h1>
+      <p class="sub" id="count">0 صفحة</p>
+    </div>
+    <div class="grow"></div>
+    <button class="btn warn" id="clear">مسح السجل كله</button>
+  </div>
+
+  <div class="toolbar">
+    <input id="search" type="text" placeholder="ابحث في السجل">
+  </div>
+
+  <div class="card" id="list"></div>
+</div>
+
+<script>
+var api = (window.chrome && window.chrome.webview) ? window.chrome.webview : null;
+function send(m) { if (api) api.postMessage(m); else console.log("demo:", m); }
+
+var items = [];
+
+function dotColor(url) {
+  var h = 0, s = url.replace(/^https?:\/\//, "");
+  for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) & 0x7fffffff;
+  var p = ["#0a84ff", "#00a6b8", "#7a5adc", "#e06e3c", "#14a078", "#c84678"];
+  return p[h % p.length];
+}
+
+function host(url) { return url.replace(/^https?:\/\//, "").split("/")[0]; }
+
+function dayLabel(ts) {
+  var d = new Date(ts * 1000);
+  var today = new Date();
+  var y = new Date(); y.setDate(today.getDate() - 1);
+  var same = function (a, b) { return a.toDateString() === b.toDateString(); };
+  if (same(d, today)) return "النهاردة";
+  if (same(d, y)) return "امبارح";
+  return d.toLocaleDateString("ar-EG", { day: "numeric", month: "long", year: "numeric" });
+}
+
+function timeLabel(ts) {
+  return new Date(ts * 1000).toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" });
+}
+
+function paint() {
+  var q = document.getElementById("search").value.trim().toLowerCase();
+  var box = document.getElementById("list");
+  var html = "";
+  var lastDay = "";
+  var shown = 0;
+  for (var i = 0; i < items.length; i++) {
+    var h = items[i];
+    if (q && (h.title + " " + h.url).toLowerCase().indexOf(q) < 0) continue;
+    var d = dayLabel(h.time);
+    if (d !== lastDay) { html += '<div class="day">' + d + '</div>'; lastDay = d; }
+    shown++;
+    html += '<div class="item">' +
+              '<div class="dot" style="background:' + dotColor(h.url) + ';font-size:10px">' + timeLabel(h.time) + '</div>' +
+              '<div class="main" data-url="' + h.url + '" style="cursor:pointer">' +
+                '<div class="t">' + h.title + '</div>' +
+                '<div class="u">' + host(h.url) + '</div>' +
+              '</div>' +
+            '</div>';
+  }
+  box.innerHTML = html || '<div class="empty">مفيش حاجة في السجل</div>';
+  document.getElementById("count").textContent = items.length + " صفحة";
+
+  var mains = box.querySelectorAll(".main");
+  for (var j = 0; j < mains.length; j++)
+    mains[j].onclick = function () { send({ cmd: "open", url: this.getAttribute("data-url") }); };
+}
+
+document.getElementById("search").oninput = paint;
+document.getElementById("clear").onclick = function () {
+  if (confirm("هيتمسح السجل كله. تكمل؟")) send({ cmd: "historyClear" });
+};
+
+if (api) {
+  api.addEventListener("message", function (ev) { items = ev.data || []; paint(); });
+  send({ cmd: "historyJson" });
+} else {
+  items = [{ title: "مثال", url: "https://example.com", time: Math.floor(Date.now() / 1000) }];
+  paint();
+}
+</script>
+</body>
+</html>

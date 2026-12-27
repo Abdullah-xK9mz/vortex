@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>إعدادات VORTEX</title>
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
+</head>
+<body>
+
+<div class="page">
+
+  <div class="head">
+    <img src="vortex.png" alt="">
+    <div>
+      <h1>الإعدادات</h1>
+      <p class="sub">أي تغيير بيتحفظ على طول</p>
+    </div>
+  </div>
+
+  <!-- البحث والصفحة الرئيسية -->
+  <section class="card">
+    <h3>البحث والبداية</h3>
+
+    <div class="row">
+      <div class="txt"><b>محرك البحث</b><small>اللي بيشتغل لما تكتب كلام في شريط العنوان</small></div>
+      <select id="engine">
+        <option value="google">جوجل</option>
+        <option value="bing">بينج</option>
+        <option value="duckduckgo">DuckDuckGo</option>
+        <option value="brave">Brave Search</option>
+        <option value="youtube">يوتيوب</option>
+      </select>
+    </div>
+
+    <div class="row">
+      <div class="txt"><b>الصفحة الرئيسية</b><small>اللي بتفتح لما تدوس زرار البيت</small></div>
+      <input class="textinput" id="home" type="text" dir="ltr" placeholder="https://…">
+    </div>
+  </section>
+
+  <!-- الشكل -->
+  <section class="card">
+    <h3>الشكل</h3>
+
+    <div class="row">
+      <div class="txt"><b>الوضع الغامق</b><small>شكل المتصفح والمواقع اللي بتدعم الوضع الغامق</small></div>
+      <label class="sw"><input type="checkbox" data-key="dark"><span></span></label>
+    </div>
+
+    <div class="row">
+      <div class="txt"><b>شريط الإشارات</b><small>شريط صغير تحت العنوان فيه إشاراتك</small></div>
+      <label class="sw"><input type="checkbox" data-key="bookmarksbar"><span></span></label>
+    </div>
+
+    <div class="row">
+      <div class="txt"><b>عدّاد الحجب</b><small>رقم الإعلانات الممنوعة في شريط الحالة</small></div>
+      <label class="sw"><input type="checkbox" data-key="counter"><span></span></label>
+    </div>
+  </section>
+
+  <!-- الحماية -->
+  <section class="card">
+    <h3>الحماية</h3>
+
+    <div class="row">
+      <div class="txt"><b>مانع الإعلانات والتتبع</b><small>يمنع سيرفرات الإعلانات والتتبع على مستوى الشبكة</small></div>
+      <label class="sw"><input type="checkbox" data-key="adblock"><span></span></label>
+    </div>
+
+    <div class="row">
+      <div class="txt"><b>إخفاء مكان الإعلانات</b><small>يشيل المربعات الفاضية اللي الإعلانات كانت بتاخدها</small></div>
+      <label class="sw"><input type="checkbox" data-key="cosmetic"><span></span></label>
+    </div>
+
+    <div class="row">
+      <div class="txt"><b>منع النوافذ المنبثقة</b><small>يقفل النوافذ اللي بتفتح لوحدها</small></div>
+      <label class="sw"><input type="checkbox" data-key="popups"><span></span></label>
+    </div>
+
+    <h3 style="margin-top:18px">مواقع مسموح لها بالإعلانات</h3>
+    <div class="chips" id="chips"></div>
+    <div class="btns">
+      <button class="btn" id="allowHere">اسمح لآخر موقع فتحته</button>
+    </div>
+  </section>
+
+  <!-- التبويبات والجلسة -->
+  <section class="card">
+    <h3>التبويبات</h3>
+
+    <div class="row">
+      <div class="txt"><b>تنويم التبويبات القديمة</b><small>التبويب المفتوح من غير استخدام 20 دقيقة بيتجمّد لتوفير الرام</small></div>
+      <label class="sw"><input type="checkbox" data-key="sleep"><span></span></label>
+    </div>
+
+    <div class="row">
+      <div class="txt"><b>استرجاع التبويبات</b><small>يفتح تبويبات آخر مرة لما تشغل المتصفح</small></div>
+      <label class="sw"><input type="checkbox" data-key="restore"><span></span></label>
+    </div>
+  </section>
+
+  <!-- الأرقام -->
+  <section class="card">
+    <h3>الأرقام</h3>
+    <div class="kv"><span>إعلان اتمنع في الجلسة</span><span class="num" id="session">0</span></div>
+    <div class="kv"><span>الإجمالي من الأول</span><span class="num" id="total">0</span></div>
+    <div class="kv"><span>نوافذ منبثقة اتمنعت</span><span class="num" id="popupsBlocked">0</span></div>
+    <div class="kv"><span>قواعد الحجب المحمّلة</span><span class="num" id="rules">0</span></div>
+    <div class="btns">
+      <button class="btn" id="reset">تصفير العدادات</button>
+      <button class="btn warn" id="clear">مسح بيانات التصفح</button>
+    </div>
+  </section>
+
+  <!-- عن البرنامج -->
+  <section class="card">
+    <h3>عن البرنامج</h3>
+    <div class="kv"><span>الإصدار</span><span class="num plain" id="ver">1.0</span></div>
+    <div class="btns">
+      <button class="btn" id="licenses">التراخيص</button>
+      <button class="btn" id="history">السجل</button>
+      <button class="btn" id="downloads">التحميلات</button>
+      <button class="btn" id="close">اقفل الإعدادات</button>
+    </div>
+  </section>
+
+</div>
+
+<script>
+var api = (window.chrome && window.chrome.webview) ? window.chrome.webview : null;
+function send(m) { if (api) api.postMessage(m); else console.log("demo:", m); }
+
+var painting = false;
+
+function paintSwitches(s) {
+  var boxes = document.querySelectorAll("input[data-key]");
+  for (var i = 0; i < boxes.length; i++) {
+    var k = boxes[i].getAttribute("data-key");
+    boxes[i].checked = !!s[k];
+    boxes[i].onchange = function () {
+      send({ cmd: "set", key: this.getAttribute("data-key"), value: this.checked ? "true" : "false" });
+    };
+  }
+}
+
+function paintChips(s) {
+  var box = document.getElementById("chips");
+  var list = s.allowed || [];
+  if (list.length === 0) {
+    box.innerHTML = '<div class="empty" style="padding:8px 0">مفيش مواقع مسموح لها — الحجب شغال على كل حاجة</div>';
+    return;
+  }
+  var html = "";
+  for (var i = 0; i < list.length; i++)
+    html += '<div class="chip"><span>' + list[i] + '</span><button data-host="' + list[i] + '">✕</button></div>';
+  box.innerHTML = html;
+  var btns = box.getElementsByTagName("button");
+  for (var j = 0; j < btns.length; j++)
+    btns[j].onclick = function () { send({ cmd: "allow", host: this.getAttribute("data-host") }); };
+}
+
+function paintNumbers(s) {
+  document.getElementById("session").textContent = s.session || 0;
+  document.getElementById("total").textContent = s.total || 0;
+  document.getElementById("popupsBlocked").textContent = s.popupsBlocked || 0;
+  document.getElementById("rules").textContent = s.rules || 0;
+  document.getElementById("ver").textContent = s.version || "1.0";
+}
+
+function paint(s) {
+  if (!s) return;
+  painting = true;
+  paintSwitches(s);
+  paintChips(s);
+  paintNumbers(s);
+  document.getElementById("engine").value = s.engine || "google";
+  document.getElementById("home").value = s.home || "";
+  painting = false;
+}
+
+document.getElementById("engine").onchange = function () {
+  send({ cmd: "set", key: "engine", value: this.value });
+};
+document.getElementById("home").onchange = function () {
+  send({ cmd: "set", key: "home", value: this.value.trim() });
+};
+document.getElementById("reset").onclick = function () { send({ cmd: "reset" }); };
+document.getElementById("clear").onclick = function () {
+  if (confirm("هيتمسح تاريخ التصفح والكوكيز والكاش. تكمل؟")) send({ cmd: "clear" });
+};
+document.getElementById("allowHere").onclick = function () { send({ cmd: "allowCurrent" }); };
+document.getElementById("licenses").onclick = function () { send({ cmd: "licenses" }); };
+document.getElementById("history").onclick = function () { send({ cmd: "history" }); };
+document.getElementById("downloads").onclick = function () { send({ cmd: "downloads" }); };
+document.getElementById("close").onclick = function () { send({ cmd: "close" }); };
+
+if (api) {
+  api.addEventListener("message", function (ev) { paint(ev.data); });
+  send({ cmd: "get" });
+} else {
+  paint({ adblock: true, cosmetic: true, popups: true, dark: true, sleep: true, counter: true,
+          bookmarksbar: true, restore: true, engine: "google", home: "vortex://newtab",
+          session: 0, total: 0, popupsBlocked: 0, rules: 377, version: "1.0", allowed: [] });
+}
+</script>
+</body>
+</html>

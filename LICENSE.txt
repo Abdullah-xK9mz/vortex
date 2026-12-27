@@ -1,0 +1,26 @@
+VORTEX 1.0
+
+VORTEX is a Windows browser shell built by Abdullah.
+It does not bundle a rendering engine. It uses the Microsoft Edge
+WebView2 Runtime that ships with Windows, which is built on the
+open-source Chromium project.
+
+Third-party components
+----------------------
+* Chromium - BSD 3-Clause License.
+  Copyright (c) The Chromium Authors.
+  https://www.chromium.org
+
+* Microsoft Edge WebView2 Runtime - a Microsoft component,
+  distributed with Windows under Microsoft's terms.
+  https://developer.microsoft.com/microsoft-edge/webview2/
+
+* .NET Framework - a Microsoft component included with Windows.
+
+Site logos shown on the new tab page belong to their owners and are
+used only to identify and link to those sites:
+YouTube, Google, Gmail, Drive (Google LLC); WhatsApp, Facebook,
+Instagram (Meta); GitHub (GitHub Inc.); X (X Corp.); TikTok
+(ByteDance); Netflix (Netflix Inc.); Wikipedia (Wikimedia Foundation).
+
+The ad-blocking rule list in data/blocklist.txt was written for VORTEX.

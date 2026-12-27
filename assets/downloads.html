@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>التحميلات — VORTEX</title>
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
+</head>
+<body>
+
+<div class="page">
+  <div class="head">
+    <img src="vortex.png" alt="">
+    <div>
+      <h1>التحميلات</h1>
+      <p class="sub" id="count">0 ملف</p>
+    </div>
+    <div class="grow"></div>
+    <button class="btn" id="clear">مسح القائمة</button>
+  </div>
+
+  <div class="card" id="list"></div>
+</div>
+
+<script>
+var api = (window.chrome && window.chrome.webview) ? window.chrome.webview : null;
+function send(m) { if (api) api.postMessage(m); else console.log("demo:", m); }
+
+var items = [];
+
+function size(n) {
+  if (!n || n < 0) return "";
+  if (n < 1024) return n + " بايت";
+  if (n < 1024 * 1024) return (n / 1024).toFixed(0) + " كيلو";
+  if (n < 1024 * 1024 * 1024) return (n / 1024 / 1024).toFixed(1) + " ميجا";
+  return (n / 1024 / 1024 / 1024).toFixed(2) + " جيجا";
+}
+
+function paint() {
+  var box = document.getElementById("list");
+  var html = "";
+  for (var i = 0; i < items.length; i++) {
+    var d = items[i];
+    var state = d.failed ? "فشل" : (d.done ? size(d.bytes) : "بيتحمّل…");
+    html += '<div class="item">' +
+              '<div class="dot" style="background:' + (d.failed ? "#d6303c" : "#0a84ff") + '">↓</div>' +
+              '<div class="main">' +
+                '<div class="t">' + d.name + '</div>' +
+                '<div class="u">' + state + '</div>' +
+              '</div>' +
+              '<div class="act">' +
+                (d.done ? '<button data-open="' + d.path + '" title="افتح">▸</button>' : '') +
+                '<button data-folder="' + d.path + '" title="المجلد">▣</button>' +
+              '</div>' +
+            '</div>';
+  }
+  box.innerHTML = html || '<div class="empty">مفيش تحميلات لسه</div>';
+  document.getElementById("count").textContent = items.length + " ملف";
+
+  var opens = box.querySelectorAll("button[data-open]");
+  for (var j = 0; j < opens.length; j++)
+    opens[j].onclick = function () { send({ cmd: "downloadOpen", url: this.getAttribute("data-open") }); };
+
+  var folders = box.querySelectorAll("button[data-folder]");
+  for (var k = 0; k < folders.length; k++)
+    folders[k].onclick = function () { send({ cmd: "downloadFolder", url: this.getAttribute("data-folder") }); };
+}
+
+document.getElementById("clear").onclick = function () { send({ cmd: "downloadClear" }); };
+
+if (api) {
+  api.addEventListener("message", function (ev) { items = ev.data || []; paint(); });
+  send({ cmd: "downloadsJson" });
+} else {
+  items = [{ name: "example.pdf", path: "C:\\Users\\me\\Downloads\\example.pdf", bytes: 2400000, done: true }];
+  paint();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تبويب جديد</title>
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
+</head>
+<body>
+
+<!-- ============================================================
+     صفحة التبويب الجديد: الشعار + البحث + المواقع + العدّادات
+     ============================================================ -->
+<main class="home">
+
+  <div class="brand">
+    <img class="mark" src="vortex.png" alt="VORTEX">
+    <h1>VORTEX</h1>
+    <p class="tag">متصفحك، على مزاجك</p>
+  </div>
+
+  <form class="search" id="searchForm" autocomplete="off">
+    <label class="field">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path>
+      </svg>
+      <input id="q" type="text" placeholder="ابحث أو اكتب عنوان" autofocus>
+    </label>
+    <button class="go" type="submit">بحث</button>
+  </form>
+
+  <nav class="tiles" id="tiles"></nav>
+
+  <p class="counters">
+    <b id="blocked">0</b> اتمنع في الجلسة <i>·</i>
+    <b id="rules">0</b> قاعدة حجب <i>·</i>
+    <b id="total">0</b> الإجمالي
+  </p>
+
+  <nav class="links">
+    <a href="#" data-cmd="bookmarks">الإشارات</a>
+    <a href="#" data-cmd="history">السجل</a>
+    <a href="#" data-cmd="downloads">التحميلات</a>
+    <a href="#" data-cmd="settings">الإعدادات</a>
+  </nav>
+
+</main>
+
+<script>
+// ============================================================
+//  المواقع السريعة — زوّد أو شيل من هنا
+// ============================================================
+var QUICK = [
+  { n: "يوتيوب",    u: "https://www.youtube.com",   ic: "youtube",   l: "Y",  c: "#ff0033" },
+  { n: "جوجل",      u: "https://www.google.com",    ic: "google",    l: "G",  c: "#4285f4" },
+  { n: "واتساب",    u: "https://web.whatsapp.com",  ic: "whatsapp",  l: "W",  c: "#25d366" },
+  { n: "فيسبوك",    u: "https://www.facebook.com",  ic: "facebook",  l: "f",  c: "#1877f2" },
+  { n: "جيميل",     u: "https://mail.google.com",   ic: "gmail",     l: "M",  c: "#ea4335" },
+  { n: "درايف",     u: "https://drive.google.com",  ic: "drive",     l: "D",  c: "#0f9d58" },
+  { n: "جيت هاب",   u: "https://github.com",        ic: "github",    l: "GH", c: "#6e5494" },
+  { n: "X",         u: "https://x.com",             ic: "x",         l: "X",  c: "#3a4150" },
+  { n: "انستجرام",  u: "https://www.instagram.com", ic: "instagram", l: "I",  c: "#c13584" },
+  { n: "تيك توك",   u: "https://www.tiktok.com",    ic: "tiktok",    l: "T",  c: "#111318" },
+  { n: "نتفليكس",   u: "https://www.netflix.com",   ic: "netflix",   l: "N",  c: "#e50914" },
+  { n: "ويكيبيديا", u: "https://ar.wikipedia.org",  ic: "wikipedia", l: "W",  c: "#5c6478" }
+];
+
+var api = (window.chrome && window.chrome.webview) ? window.chrome.webview : null;
+function send(msg) { if (api) api.postMessage(msg); else console.log("demo:", msg); }
+
+function paintTiles() {
+  var box = document.getElementById("tiles");
+  var html = "";
+  for (var i = 0; i < QUICK.length; i++) {
+    var q = QUICK[i];
+    html += '<a class="tile" href="' + q.u + '" data-url="' + q.u + '">' +
+              '<span class="box" style="--c:' + q.c + '">' +
+                '<img src="logos/' + q.ic + '.png" alt="" draggable="false">' +
+                '<span class="fb">' + q.l + '</span>' +
+              '</span>' +
+              '<span class="nm">' + q.n + '</span>' +
+            '</a>';
+  }
+  box.innerHTML = html;
+
+  var imgs = box.getElementsByTagName("img");
+  for (var j = 0; j < imgs.length; j++)
+    imgs[j].onerror = function () { this.parentNode.className = "box failed"; };
+
+  var tiles = box.getElementsByClassName("tile");
+  for (var k = 0; k < tiles.length; k++)
+    tiles[k].onclick = function (ev) {
+      ev.preventDefault();
+      send({ cmd: "go", url: this.getAttribute("data-url") });
+    };
+}
+
+function paintState(s) {
+  if (!s) return;
+  if (typeof s.session === "number") document.getElementById("blocked").textContent = s.session;
+  if (typeof s.rules === "number") document.getElementById("rules").textContent = s.rules;
+  if (typeof s.total === "number") document.getElementById("total").textContent = s.total;
+}
+
+document.getElementById("searchForm").onsubmit = function (ev) {
+  ev.preventDefault();
+  var v = document.getElementById("q").value.trim();
+  if (v.length === 0) return;
+  send({ cmd: "go", url: v });
+};
+
+var navLinks = document.querySelectorAll(".links a");
+for (var n = 0; n < navLinks.length; n++)
+  navLinks[n].onclick = function (ev) {
+    ev.preventDefault();
+    send({ cmd: this.getAttribute("data-cmd") });
+  };
+
+if (api) {
+  api.addEventListener("message", function (ev) { paintState(ev.data); });
+  send({ cmd: "get" });
+} else {
+  paintState({ session: 0, rules: 377, total: 0 });
+}
+
+paintTiles();
+</script>
+</body>
+</html>

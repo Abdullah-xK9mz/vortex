@@ -1,0 +1,26 @@
+# بيئة البناء (مش جزء من المشروع)
+.dotnet/
+bin/
+obj/
+tests/bin/
+tests/obj/
+engine/
+dist/
+dump/
+*.log
+
+# بيانات المستخدم
+data/settings.json
+data/session.json
+data/history.json
+data/downloads.json
+data/bookmarks.json
+release/engine/
+
+# ملفات مؤقتة
+shot-*.png
+logos-preview.png
+getlogos*.py
+getwa*.py
+getmarks.py
+logos-report.json

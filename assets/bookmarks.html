@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الإشارات — VORTEX</title>
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
+</head>
+<body>
+
+<div class="page">
+  <div class="head">
+    <img src="vortex.png" alt="">
+    <div>
+      <h1>الإشارات</h1>
+      <p class="sub" id="count">0 إشارة</p>
+    </div>
+    <div class="grow"></div>
+  </div>
+
+  <div class="toolbar">
+    <input id="search" type="text" placeholder="ابحث في الإشارات">
+  </div>
+
+  <div class="card" id="list"></div>
+</div>
+
+<script>
+var api = (window.chrome && window.chrome.webview) ? window.chrome.webview : null;
+function send(m) { if (api) api.postMessage(m); else console.log("demo:", m); }
+
+var items = [];
+
+function dotColor(url) {
+  var h = 0, s = url.replace(/^https?:\/\//, "");
+  for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) & 0x7fffffff;
+  var p = ["#0a84ff", "#00a6b8", "#7a5adc", "#e06e3c", "#14a078", "#c84678"];
+  return p[h % p.length];
+}
+
+function letter(url) {
+  var s = url.replace(/^https?:\/\//, "");
+  return (s.charAt(0) || "?").toUpperCase();
+}
+
+function host(url) {
+  return url.replace(/^https?:\/\//, "").split("/")[0];
+}
+
+function paint() {
+  var q = document.getElementById("search").value.trim().toLowerCase();
+  var box = document.getElementById("list");
+  var shown = 0;
+  var html = "";
+  for (var i = 0; i < items.length; i++) {
+    var b = items[i];
+    if (q && (b.title + " " + b.url).toLowerCase().indexOf(q) < 0) continue;
+    shown++;
+    html += '<div class="item">' +
+              '<div class="dot" style="background:' + dotColor(b.url) + '">' + letter(b.url) + '</div>' +
+              '<div class="main" data-url="' + b.url + '" style="cursor:pointer">' +
+                '<div class="t">' + b.title + '</div>' +
+                '<div class="u">' + host(b.url) + '</div>' +
+              '</div>' +
+              '<div class="act"><button data-del="' + b.url + '" title="شيل">✕</button></div>' +
+            '</div>';
+  }
+  box.innerHTML = html || '<div class="empty">مفيش إشارات لسه — افتح أي صفحة ودوس النجمة في شريط العنوان</div>';
+  document.getElementById("count").textContent = items.length + " إشارة";
+
+  var mains = box.querySelectorAll(".main");
+  for (var j = 0; j < mains.length; j++)
+    mains[j].onclick = function () { send({ cmd: "open", url: this.getAttribute("data-url") }); };
+
+  var dels = box.querySelectorAll("button[data-del]");
+  for (var k = 0; k < dels.length; k++)
+    dels[k].onclick = function (ev) {
+      ev.stopPropagation();
+      send({ cmd: "bookmarkDel", url: this.getAttribute("data-del") });
+    };
+}
+
+document.getElementById("search").oninput = paint;
+
+if (api) {
+  api.addEventListener("message", function (ev) { items = ev.data || []; paint(); });
+  send({ cmd: "bookmarksJson" });
+} else {
+  items = [{ title: "جيت هاب", url: "https://github.com" }, { title: "يوتيوب", url: "https://youtube.com" }];
+  paint();
+}
+</script>
+</body>
+</html>
