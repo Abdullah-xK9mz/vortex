@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.IO;
 using System.Threading;
 using System.Windows.Forms;
@@ -66,26 +66,26 @@ namespace Vortex
                 }
 
                 // ---------- البيانات ----------
-                Log.Write("step: create data folder");
+                Log.Step("create data folder");
                 try { if (!Directory.Exists(App.DataDir)) Directory.CreateDirectory(App.DataDir); }
                 catch (Exception ex) { Log.Error("create data dir", ex); }
 
-                Log.Write("step: load settings");
+                Log.Step("load settings");
                 SettingsStore.Load(Path.Combine(App.DataDir, "settings.json"));
 
-                Log.Write("step: load blocklist");
+                Log.Step("load blocklist");
                 App.Block.Load(Path.Combine(App.DataDir, "blocklist.txt"));
                 App.Block.RebuildAllowed();
                 Log.Write("blocklist rules: " + App.Block.LoadedCount);
 
-                Log.Write("step: load store");
+                Log.Step("load store");
                 Store.Init(App.DataDir);
 
-                Log.Write("step: theme");
+                Log.Step("theme");
                 Theme.Apply(SettingsStore.Current.DarkMode);
 
                 // ---------- الواجهة ----------
-                Log.Write("step: EnableVisualStyles");
+                Log.Step("EnableVisualStyles");
                 Application.EnableVisualStyles();
                 Application.SetCompatibleTextRenderingDefault(false);
                 Application.SetUnhandledExceptionMode(UnhandledExceptionMode.CatchException);
@@ -103,10 +103,10 @@ namespace Vortex
                     Log.Error("AppDomain.UnhandledException", ex);
                 };
 
-                Log.Write("step: new MainForm");
+                Log.Step("new MainForm");
                 MainForm form = new MainForm(isPrivate);
 
-                Log.Write("step: Application.Run");
+                Log.Step("Application.Run");
                 Application.Run(form);
                 Log.Write("exit: normal");
                 return 0;

@@ -54,7 +54,18 @@ namespace Vortex
             _down = false; Invalidate(); base.OnMouseUp(e);
         }
 
+        private static bool _paintLogged;
+
         protected override void OnPaint(PaintEventArgs e)
+        {
+            try { PaintCore(e); }
+            catch (Exception ex)
+            {
+                if (!_paintLogged) { _paintLogged = true; Log.Error("FlatButton.OnPaint", ex); }
+            }
+        }
+
+        private void PaintCore(PaintEventArgs e)
         {
             Graphics g = e.Graphics;
             g.SmoothingMode = SmoothingMode.AntiAlias;

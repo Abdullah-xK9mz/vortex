@@ -62,6 +62,8 @@ namespace Vortex
         public static string StateJson()
         {
             AppSettings s = SettingsStore.Current;
+            if (s == null) { s = new AppSettings(); SettingsStore.Current = s; }
+            if (s.AllowedSites == null) s.AllowedSites = new List<string>();
             StringBuilder sb = new StringBuilder();
             sb.Append("{");
             sb.Append("\"adblock\":" + B(s.AdBlock) + ",");
@@ -82,6 +84,7 @@ namespace Vortex
             sb.Append("\"version\":\"" + Esc(Version) + "\",");
             sb.Append("\"allowed\":[");
             List<string> list = s.AllowedSites;
+            if (list == null) list = new List<string>();
             for (int i = 0; i < list.Count; i++)
             {
                 if (i > 0) sb.Append(",");

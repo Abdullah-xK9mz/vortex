@@ -109,7 +109,18 @@ namespace Vortex
         // ============================================================
         //  الرسم
         // ============================================================
+        private static bool _paintLogged;
+
         protected override void OnPaint(PaintEventArgs e)
+        {
+            try { PaintCore(e); }
+            catch (Exception ex)
+            {
+                if (!_paintLogged) { _paintLogged = true; Log.Error("TabStrip.OnPaint", ex); }
+            }
+        }
+
+        private void PaintCore(PaintEventArgs e)
         {
             Graphics g = e.Graphics;
             g.SmoothingMode = SmoothingMode.AntiAlias;
@@ -119,6 +130,7 @@ namespace Vortex
             for (int slot = 0; slot < _tabRects.Count; slot++)
             {
                 int index = _visible[slot];
+                if (index < 0 || index >= _tabs.Count) continue;
                 Rectangle r = _tabRects[slot];
                 bool active = (index == ActiveIndex);
                 bool hover = (index == _hoverTab) || (_dragging && index == _dragTo);

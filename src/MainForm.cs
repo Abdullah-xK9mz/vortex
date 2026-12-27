@@ -89,6 +89,8 @@ namespace Vortex
 
         private void BuildUi()
         {
+            Log.Step("BuildUi: start");
+            Log.Step("BuildUi: content panel");
             // ---------- المحتوى ----------
             _content = new Panel();
             _content.Dock = DockStyle.Fill;
@@ -132,10 +134,6 @@ namespace Vortex
             _findBar.Dock = DockStyle.Bottom;
             _findBar.Height = S(40);
             _findBar.BackColor = Theme.Surface;
-            _statusLeft.BackColor = Theme.Bg;
-            _statusRight.BackColor = Theme.Bg;
-            _findInfo.BackColor = Theme.Surface;
-            _bmFlow.BackColor = Theme.Bg;
             _findBar.Visible = false;
             _findBar.Paint += delegate(object s, PaintEventArgs e)
             {
@@ -279,6 +277,7 @@ namespace Vortex
             _strip.Reordered += delegate { RefreshChrome(); SaveSession(); };
             _strip.TabContextRequested = ShowTabMenu;
 
+            Log.Step("BuildUi: adding controls");
             // الترتيب: اللي بيتضاف الأول بيتحسب آخره
             Controls.Add(_content);
             Controls.Add(_findBar);
@@ -286,6 +285,7 @@ namespace Vortex
             Controls.Add(_bmBar);
             Controls.Add(_nav);
             Controls.Add(_strip);
+            Log.Step("BuildUi: done");
         }
 
         protected override void OnShown(EventArgs e)
@@ -293,7 +293,7 @@ namespace Vortex
             base.OnShown(e);
             try
             {
-                Log.Write("OnShown");
+                Log.Step("OnShown");
                 LayoutNav();
                 LayoutAddr();
                 RebuildBookmarksBar();
@@ -327,7 +327,7 @@ namespace Vortex
 
         private async void StartAsync()
         {
-            Log.Write("StartAsync: creating WebView2 environment");
+            Log.Step("StartAsync: engine");
             try
             {
                 string engineDir = _private
@@ -356,9 +356,11 @@ namespace Vortex
                     "نزّله من: https://developer.microsoft.com/microsoft-edge/webview2/\n\n" + ex.Message,
                     "VORTEX", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
+            Log.Step("StartAsync: first tab");
             try
             {
                 RestoreOrOpenFirst();
+                Log.Write("StartAsync: first tab ok");
             }
             catch (Exception ex)
             {
@@ -417,6 +419,12 @@ namespace Vortex
         // ============================================================
         private void LayoutNav()
         {
+            try { LayoutNavCore(); }
+            catch (Exception ex) { Log.Error("LayoutNav", ex); }
+        }
+
+        private void LayoutNavCore()
+        {
             if (_nav == null) return;
             int w = _nav.ClientSize.Width;
             int y = S(9);
@@ -439,6 +447,12 @@ namespace Vortex
 
         private void LayoutAddr()
         {
+            try { LayoutAddrCore(); }
+            catch (Exception ex) { Log.Error("LayoutAddr", ex); }
+        }
+
+        private void LayoutAddrCore()
+        {
             if (_addr == null || _addrWrap == null) return;
             int h = _addr.PreferredHeight;
             int left = S(34);                                  // مكان أيقونة القفل
@@ -448,6 +462,13 @@ namespace Vortex
 
         private void OnPaintAddress(object sender, PaintEventArgs e)
         {
+            try { OnPaintAddressCore(e); }
+            catch (Exception ex) { Log.Error("OnPaintAddress", ex); }
+        }
+
+        private void OnPaintAddressCore(PaintEventArgs e)
+        {
+            if (_addrWrap == null) return;
             Graphics g = e.Graphics;
             g.SmoothingMode = SmoothingMode.AntiAlias;
             Rectangle r = new Rectangle(0, 0, _addrWrap.Width - 1, _addrWrap.Height - 1);
@@ -466,7 +487,7 @@ namespace Vortex
             Ico.Paint(g, glyph, new Rectangle(S(10), (S(32) - S(15)) / 2, S(15), S(15)), c, DeviceDpi);
 
             // زرار المسح
-            if (_addrFocused && _addr.TextLength > 0)
+            if (_addrFocused && _addr != null && _addr.TextLength > 0)
             {
                 Rectangle cr = new Rectangle(_addrWrap.Width - S(26), (S(32) - S(16)) / 2, S(16), S(16));
                 Ico.Paint(g, "close", cr, Theme.TextDim, DeviceDpi);
@@ -580,7 +601,12 @@ namespace Vortex
         // ============================================================
         private void UpdateAddress(string url)
         {
-            _addr.Text = UrlUtil.Pretty(url);
+            try
+            {
+                if (_addr == null) return;
+                _addr.Text = UrlUtil.Pretty(url);
+            }
+            catch (Exception ex) { Log.Error("UpdateAddress", ex); }
         }
 
         private void OnAddrKeyDown(object sender, KeyEventArgs e)
@@ -635,6 +661,13 @@ namespace Vortex
 
         private void RefreshChrome()
         {
+            try { RefreshChromeCore(); }
+            catch (Exception ex) { Log.Error("RefreshChrome", ex); }
+        }
+
+        private void RefreshChromeCore()
+        {
+            if (_strip == null || _star == null || _downloads == null || _statusRight == null) return;
             BrowserTab t = Active;
             _strip.ActiveIndex = _active;
             _strip.Invalidate();
@@ -729,6 +762,13 @@ namespace Vortex
 
         public void RebuildBookmarksBar()
         {
+            try { RebuildBookmarksBarCore(); }
+            catch (Exception ex) { Log.Error("RebuildBookmarksBar", ex); }
+        }
+
+        private void RebuildBookmarksBarCore()
+        {
+            if (_bmFlow == null || _bmBar == null) return;
             _bmFlow.Controls.Clear();
             bool show = SettingsStore.Current.ShowBookmarksBar && Store.Bookmarks.Count > 0;
             _bmBar.Visible = show;
@@ -937,6 +977,12 @@ namespace Vortex
         //  رسائل الصفحات الداخلية
         // ============================================================
         public void HandleBridge(BrowserTab tab, string json)
+        {
+            try { HandleBridgeCore(tab, json); }
+            catch (Exception ex) { Log.Error("HandleBridge", ex); }
+        }
+
+        private void HandleBridgeCore(BrowserTab tab, string json)
         {
             if (tab == null || !tab.IsReady) return;
             CoreWebView2 core = tab.View.CoreWebView2;

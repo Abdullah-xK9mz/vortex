@@ -59,6 +59,9 @@ namespace Vortex
             Bookmarks = LoadBookmarks(PathOf("bookmarks.json"));
             History = LoadHistory(PathOf("history.json"));
             Downloads = LoadDownloads(PathOf("downloads.json"));
+            if (Bookmarks == null) Bookmarks = new List<Bookmark>();
+            if (History == null) History = new List<HistoryItem>();
+            if (Downloads == null) Downloads = new List<DownloadItem>();
         }
 
         private static string PathOf(string name) { return Path.Combine(_dir, name); }

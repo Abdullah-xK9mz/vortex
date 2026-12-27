@@ -12,7 +12,15 @@ namespace Vortex
     public static class Log
     {
         public static string Path = "";
+        public static string CurrentStep = "start";
         private static bool _failed;
+
+        // بنسجل اسم الخطوة الحالية، عشان أي خطأ بعدها يقول إحنا فين
+        public static void Step(string name)
+        {
+            CurrentStep = name;
+            Write("step: " + name);
+        }
 
         public static void Init()
         {
@@ -74,10 +82,18 @@ namespace Vortex
         public static void Error(string where, Exception ex)
         {
             if (ex == null) { Write("ERROR " + where); return; }
-            Write("ERROR " + where + ": " + ex.GetType().Name + ": " + ex.Message);
-            Write(ex.StackTrace);
-            if (ex.InnerException != null)
-                Write("  inner: " + ex.InnerException.GetType().Name + ": " + ex.InnerException.Message);
+            Write("ERROR at step [" + CurrentStep + "] in " + where + ": " +
+                  ex.GetType().Name + ": " + ex.Message);
+            Write(ex.ToString());
+            Exception inner = ex.InnerException;
+            int depth = 0;
+            while (inner != null && depth < 3)
+            {
+                Write("  inner[" + depth + "]: " + inner.GetType().Name + ": " + inner.Message);
+                Write(inner.StackTrace);
+                inner = inner.InnerException;
+                depth++;
+            }
         }
 
         // رقم إصدار .NET Framework من الريجستري

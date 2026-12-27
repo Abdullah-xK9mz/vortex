@@ -1,6 +1,6 @@
 {
- "version": "1.0",
+ "version": "1.0.1",
  "url": "https://raw.githubusercontent.com/Abdullah-xK9mz/vortex/main/VORTEX.zip",
- "sha256": "f9af0bc86327a1a17764716949416494e37a37b6dced8b926c74a799b04dd8ac",
- "note": "VORTEX 1.0 - transparent background fix"
+ "sha256": "a05db6597b91b8b06cdcc2b315e86c5c568bfb8e9f4a017bdcad5e43b5b56220",
+ "note": "VORTEX 1.0.1 - startup NullReferenceException fixed (controls used before creation), step-by-step log"
 }
