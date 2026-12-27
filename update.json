@@ -1,6 +1,6 @@
 {
- "version": "1.0.3",
+ "version": "1.0.4",
  "url": "https://raw.githubusercontent.com/Abdullah-xK9mz/vortex/main/VORTEX.zip",
- "sha256": "f3df491bd6d14322805a44211f0ffd8f39117c13e1dbbac9cd1753ab52d44124",
- "note": "VORTEX 1.0.3 - Google search fixed, home fixed to the start page, settings simplified, address bar shows the full address"
+ "sha256": "2266dd387cf1a918beb0ed9e5902f7c47004f9f8dfe9deca015a38094c579f01",
+ "note": "VORTEX 1.0.4 - settings rebuilt in Chrome's structure with honest rows for what VORTEX does not support"
 }

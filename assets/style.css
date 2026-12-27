@@ -318,3 +318,10 @@ body.has-wp .brand .mark{ box-shadow:0 12px 34px rgba(0,0,0,.55); }
   font-size:11.5px; color:var(--dim);
 }
 .wp.off.on{ border-color:var(--accent); color:var(--text); }
+
+/* ============================ شارة "مش مدعوم" في الإعدادات ============================ */
+.tag{
+  flex:0 0 auto; font-size:11px; padding:3px 10px; border-radius:99px;
+  background:rgba(128,140,170,.14); color:var(--dim);
+  border:1px solid rgba(128,140,170,.18); white-space:nowrap;
+}

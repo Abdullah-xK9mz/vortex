@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
@@ -19,32 +19,36 @@
     </div>
   </div>
 
-  <!-- الشكل -->
+  <!-- 1) حسابك -->
   <section class="card">
-    <h3>الشكل</h3>
-
+    <h3>حسابك</h3>
+    <p class="note">VORTEX مابيسجّلش دخول ومابيربطش حساب. مفيش مزامنة ومفيش حاجة بتطلع من جهازك.</p>
     <div class="row">
-      <div class="txt"><b>الوضع الغامق</b><small>شكل المتصفح والمواقع اللي بتدعم الوضع الغامق</small></div>
-      <label class="sw"><input type="checkbox" data-key="dark"><span></span></label>
-    </div>
-
-    <div class="row">
-      <div class="txt"><b>شريط الإشارات</b><small>شريط صغير تحت العنوان فيه إشاراتك</small></div>
-      <label class="sw"><input type="checkbox" data-key="bookmarksbar"><span></span></label>
-    </div>
-
-    <h3 style="margin-top:18px">خلفية صفحة البداية</h3>
-    <div class="wps" id="wps"></div>
-
-    <div class="row">
-      <div class="txt"><b>عدّاد الحجب</b><small>رقم الإعلانات الممنوعة في شريط الحالة</small></div>
-      <label class="sw"><input type="checkbox" data-key="counter"><span></span></label>
+      <div class="txt"><b>تسجيل الدخول والمزامنة</b><small>الإشارات والسجل والإعدادات محفوظين على الجهاز بس</small></div>
+      <span class="tag">مش مدعوم</span>
     </div>
   </section>
 
-  <!-- الحماية -->
+  <!-- 2) التعبئة التلقائية -->
   <section class="card">
-    <h3>الحماية</h3>
+    <h3>التعبئة التلقائية</h3>
+    <div class="row">
+      <div class="txt"><b>كلمات السر</b><small>مفيش مدير كلمات سر جوه VORTEX</small></div>
+      <span class="tag">مش مدعوم</span>
+    </div>
+    <div class="row">
+      <div class="txt"><b>طرق الدفع</b><small>الدفع بيتم على الموقع نفسه، VORTEX مابيخزّنش كروت</small></div>
+      <span class="tag">مش مدعوم</span>
+    </div>
+    <div class="row">
+      <div class="txt"><b>العناوين</b><small>مفيش تعبئة تلقائية للعناوين</small></div>
+      <span class="tag">مش مدعوم</span>
+    </div>
+  </section>
+
+  <!-- 3) الخصوصية والأمان -->
+  <section class="card">
+    <h3>الخصوصية والأمان</h3>
 
     <div class="row">
       <div class="txt"><b>مانع الإعلانات والتتبع</b><small>يمنع سيرفرات الإعلانات والتتبع على مستوى الشبكة</small></div>
@@ -61,31 +65,18 @@
       <label class="sw"><input type="checkbox" data-key="popups"><span></span></label>
     </div>
 
+    <div class="row">
+      <div class="txt"><b>عدّاد الحجب</b><small>رقم الإعلانات الممنوعة في شريط الحالة</small></div>
+      <label class="sw"><input type="checkbox" data-key="counter"><span></span></label>
+    </div>
+
     <h3 style="margin-top:18px">مواقع مسموح لها بالإعلانات</h3>
     <div class="chips" id="chips"></div>
     <div class="btns">
       <button class="btn" id="allowHere">اسمح لآخر موقع فتحته</button>
     </div>
-  </section>
 
-  <!-- التبويبات والجلسة -->
-  <section class="card">
-    <h3>التبويبات</h3>
-
-    <div class="row">
-      <div class="txt"><b>تنويم التبويبات القديمة</b><small>التبويب المفتوح من غير استخدام 20 دقيقة بيتجمّد لتوفير الرام</small></div>
-      <label class="sw"><input type="checkbox" data-key="sleep"><span></span></label>
-    </div>
-
-    <div class="row">
-      <div class="txt"><b>استرجاع التبويبات</b><small>يفتح تبويبات آخر مرة لما تشغل المتصفح</small></div>
-      <label class="sw"><input type="checkbox" data-key="restore"><span></span></label>
-    </div>
-  </section>
-
-  <!-- الأرقام -->
-  <section class="card">
-    <h3>الأرقام</h3>
+    <h3 style="margin-top:18px">الأرقام</h3>
     <div class="kv"><span>إعلان اتمنع في الجلسة</span><span class="num" id="session">0</span></div>
     <div class="kv"><span>الإجمالي من الأول</span><span class="num" id="total">0</span></div>
     <div class="kv"><span>نوافذ منبثقة اتمنعت</span><span class="num" id="popupsBlocked">0</span></div>
@@ -96,14 +87,128 @@
     </div>
   </section>
 
-  <!-- عن البرنامج -->
+  <!-- 4) الأداء -->
   <section class="card">
-    <h3>عن البرنامج</h3>
-    <div class="kv"><span>الإصدار</span><span class="num plain" id="ver">1.0</span></div>
+    <h3>الأداء</h3>
+    <div class="row">
+      <div class="txt"><b>تنويم التبويبات القديمة</b><small>التبويب المفتوح من غير استخدام 20 دقيقة بيتجمّد لتوفير الرام</small></div>
+      <label class="sw"><input type="checkbox" data-key="sleep"><span></span></label>
+    </div>
+    <p class="note">VORTEX بيشتغل على محرك WebView2 اللي في ويندوز، ومابينزّلش محرك تاني ولا بياخد رام زيادة في الخلفية.</p>
+  </section>
+
+  <!-- 5) المظهر -->
+  <section class="card">
+    <h3>المظهر</h3>
+
+    <div class="row">
+      <div class="txt"><b>الوضع الغامق</b><small>شكل المتصفح والمواقع اللي بتدعم الوضع الغامق</small></div>
+      <label class="sw"><input type="checkbox" data-key="dark"><span></span></label>
+    </div>
+
+    <div class="row">
+      <div class="txt"><b>شريط الإشارات</b><small>شريط صغير تحت العنوان فيه إشاراتك</small></div>
+      <label class="sw"><input type="checkbox" data-key="bookmarksbar"><span></span></label>
+    </div>
+
+    <h3 style="margin-top:18px">خلفية صفحة البداية</h3>
+    <div class="wps" id="wps"></div>
+  </section>
+
+  <!-- 6) محرك البحث -->
+  <section class="card">
+    <h3>محرك البحث</h3>
+    <div class="kv"><span>البحث من شريط العنوان</span><span class="num plain">جوجل</span></div>
+    <p class="note">البحث بجوجل دايمًا. مفيش اختيار لمحرك بحث في النسخة دي، عشان مايبقاش فيه إعداد بيعمل حاجة مش ظاهرة.</p>
+  </section>
+
+  <!-- 7) المتصفح الافتراضي -->
+  <section class="card">
+    <h3>المتصفح الافتراضي</h3>
+    <div class="row">
+      <div class="txt"><b>VORTEX هو المتصفح الافتراضي</b><small>التسجيل بيتم من إعدادات ويندوز نفسها، ويندوز مابيسمحش لأي برنامج يعمله لوحده</small></div>
+      <span class="tag">مش متسجل</span>
+    </div>
+    <div class="btns">
+      <button class="btn" id="defaults">افتح إعدادات ويندوز</button>
+    </div>
+  </section>
+
+  <!-- 8) عند بدء التشغيل -->
+  <section class="card">
+    <h3>عند بدء التشغيل</h3>
+    <div class="row">
+      <div class="txt"><b>استرجاع التبويبات</b><small>يفتح تبويبات آخر مرة لما تشغل المتصفح. لو مقفول بيفتح صفحة البداية</small></div>
+      <label class="sw"><input type="checkbox" data-key="restore"><span></span></label>
+    </div>
+  </section>
+
+  <!-- 9) اللغات -->
+  <section class="card">
+    <h3>اللغات</h3>
+    <div class="kv"><span>لغة الواجهة</span><span class="num plain">العربية</span></div>
+    <p class="note">واجهة VORTEX عربية. مفيش اختيار لغة تاني في النسخة دي، والمواقع بتفتح بلغتها زي ما هي.</p>
+  </section>
+
+  <!-- 10) التنزيلات -->
+  <section class="card">
+    <h3>التنزيلات</h3>
+    <div class="kv"><span>مكان التنزيل</span><span class="num plain">مجلد التنزيلات في ويندوز</span></div>
+    <div class="btns">
+      <button class="btn" id="downloads">افتح التحميلات</button>
+    </div>
+  </section>
+
+  <!-- 11) الطباعة -->
+  <section class="card">
+    <h3>الطباعة</h3>
+    <p class="note">الطباعة بتفتح نافذة الطباعة بتاعة ويندوز نفسها — Ctrl+P من أي صفحة.</p>
+  </section>
+
+  <!-- 12) سهولة الوصول -->
+  <section class="card">
+    <h3>سهولة الوصول</h3>
+    <ul class="list">
+      <li>تكبير الصفحة: Ctrl مع +</li>
+      <li>تصغير الصفحة: Ctrl مع -</li>
+      <li>الحجم الأصلي: Ctrl مع 0</li>
+      <li>ملء الشاشة: F11</li>
+      <li>تنقل بين التبويبات: Ctrl مع Tab</li>
+    </ul>
+  </section>
+
+  <!-- 13) النظام -->
+  <section class="card">
+    <h3>النظام</h3>
+    <div class="kv"><span>محرك العرض</span><span class="num plain">WebView2</span></div>
+    <div class="kv"><span>وضع الأجهزة الضعيفة</span><span class="num plain">شغال</span></div>
+    <p class="note">VORTEX بيشغّل وضع الأجهزة الضعيفة ويحدّد عمليات المحرك بـ 3، عشان يشتغل على 8 جيجا رام من غير ما يزحف.</p>
+  </section>
+
+  <!-- 14) إعادة تعيين الإعدادات -->
+  <section class="card">
+    <h3>إعادة تعيين الإعدادات</h3>
+    <p class="note">بيرجّع كل الإعدادات زي أول مرة: الوضع الغامق، مانع الإعلانات، الخلفية، الإشارات في الشريط، واسترجاع التبويبات. الإشارات والسجل مش بيتأثروا.</p>
+    <div class="btns">
+      <button class="btn warn" id="resetAll">إعادة تعيين الإعدادات</button>
+    </div>
+  </section>
+
+  <!-- 15) الإضافات -->
+  <section class="card">
+    <h3>الإضافات</h3>
+    <p class="note">مفيش إضافات في VORTEX. الحجب والتبويبات وكل حاجة جوه البرنامج نفسه، مش محتاجة إضافات.</p>
+  </section>
+
+  <!-- 16) عن VORTEX -->
+  <section class="card">
+    <h3>عن VORTEX</h3>
+    <div class="kv"><span>الإصدار</span><span class="num plain" id="ver">1.0.4</span></div>
+    <div class="kv"><span>التحديث</span><span class="num plain">لوحده من المستودع</span></div>
+    <p class="note">لما تشغّل VORTEX بيدوّر على نسخة أحدث، ولو لقى بينزّلها ويتأكد منها قبل ما يستبدل أي ملف.</p>
     <div class="btns">
       <button class="btn" id="licenses">التراخيص</button>
       <button class="btn" id="history">السجل</button>
-      <button class="btn" id="downloads">التحميلات</button>
     </div>
   </section>
 
@@ -181,10 +286,14 @@ function paintWallpapers(s) {
 }
 
 document.getElementById("reset").onclick = function () { send({ cmd: "reset" }); };
+document.getElementById("resetAll").onclick = function () {
+  if (confirm("هترجع كل الإعدادات زي أول مرة. الإشارات والسجل مش هيتأثروا. تكمل؟")) send({ cmd: "resetAll" });
+};
 document.getElementById("clear").onclick = function () {
   if (confirm("هيتمسح تاريخ التصفح والكوكيز والكاش. تكمل؟")) send({ cmd: "clear" });
 };
 document.getElementById("allowHere").onclick = function () { send({ cmd: "allowCurrent" }); };
+document.getElementById("defaults").onclick = function () { send({ cmd: "defaults" }); };
 document.getElementById("licenses").onclick = function () { send({ cmd: "licenses" }); };
 document.getElementById("history").onclick = function () { send({ cmd: "history" }); };
 document.getElementById("downloads").onclick = function () { send({ cmd: "downloads" }); };
@@ -194,8 +303,8 @@ if (api) {
   send({ cmd: "get" });
 } else {
   paint({ adblock: true, cosmetic: true, popups: true, dark: true, sleep: true, counter: true,
-          bookmarksbar: true, restore: true, engine: "google", home: "vortex://newtab",
-          session: 0, total: 0, popupsBlocked: 0, rules: 377, version: "1.0", allowed: [], wallpaper: "" });
+          bookmarksbar: true, restore: true, session: 0, total: 0, popupsBlocked: 0,
+          rules: 377, version: "1.0.4", allowed: [], wallpaper: "wp1" });
 }
 </script>
 </body>

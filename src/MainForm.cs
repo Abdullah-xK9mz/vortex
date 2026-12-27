@@ -1008,6 +1008,8 @@ namespace Vortex
             else if (m.cmd == "bookmarks") OpenTab(App.BookmarksPage, true);
             else if (m.cmd == "newtab") OpenTab(App.NewTab, true);
             else if (m.cmd == "reset") { SettingsStore.Current.TotalBlocks = 0; App.Block.SessionBlocks = 0; SettingsStore.Save(); core.PostWebMessageAsJson(Bridge.StateJson()); }
+            else if (m.cmd == "defaults") OpenDefaultApps();
+            else if (m.cmd == "resetAll") { ResetAllSettings(); tab.Reload(); }
             else if (m.cmd == "clear") { ClearData(tab); core.PostWebMessageAsJson(Bridge.StateJson()); }
             else if (m.cmd == "close") CloseTab(_active);
             else if (m.cmd == "bookmarksJson") core.PostWebMessageAsJson(Bridge.BookmarksJson());
@@ -1036,6 +1038,33 @@ namespace Vortex
                 }
             }
             catch { }
+        }
+
+        // نافذة "التطبيقات الافتراضية" في ويندوز
+        private void OpenDefaultApps()
+        {
+            try
+            {
+                Process.Start(new ProcessStartInfo("ms-settings:defaultapps") { UseShellExecute = true });
+            }
+            catch (Exception ex) { Log.Error("OpenDefaultApps", ex); }
+        }
+
+        // إعادة تعيين كل الإعدادات زي أول مرة (الإشارات والسجل مش بنلمسهم)
+        private void ResetAllSettings()
+        {
+            try
+            {
+                SettingsStore.Current = new AppSettings();
+                SettingsStore.Dirty = true;
+                SettingsStore.Save();
+                Theme.Apply(SettingsStore.Current.DarkMode);
+                ApplyThemeToChrome();
+                RebuildBookmarksBar();
+                RefreshChrome();
+                Log.Write("settings reset to defaults");
+            }
+            catch (Exception ex) { Log.Error("ResetAllSettings", ex); }
         }
 
         private void ApplySetting(string key, string value)
