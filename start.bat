@@ -15,7 +15,7 @@ if not exist "Vortex.exe" (
 :run
 start "" "Vortex.exe"
 
-rem لو البرنامج قفل في أول 5 ثواني، بنوريك السجل بدل ما يقفل في السكات
+rem if it exits within the first 5 seconds, show the log instead of dying silently
 timeout /t 5 /nobreak >nul
 tasklist /fi "imagename eq Vortex.exe" | find /i "Vortex.exe" >nul
 if errorlevel 1 (
